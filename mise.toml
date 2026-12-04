@@ -1,0 +1,155 @@
+[tools]
+bun = "1.4.4"
+node = "26.13.1"
+pass-cli = "latest"
+"npm:varlock" = "1.25.0"
+usage = "7.3.0"
+
+[plugins]
+pass-cli = "https://github.com/DCC-BS/mise-proton-pass-cli"
+
+[hooks]
+postinstall = { task = "install" }
+enter = { task = "enter-checks" }
+
+# ── Setup ─────────────────────────────────────────────────────────────────────
+
+[tasks.install]
+env = { APP_MODE = "build" }
+description = "install npm packages"
+alias = "i"
+run = '''
+if [ "${DOCKER_BUILD:-}" = "1" ]; then
+    bun install --frozen-lockfile
+else
+    bun install
+    bunx nuxi prepare
+fi
+'''
+
+[tasks.env-check]
+description = "🔑 Load secrets into the environment via varlock"
+alias = "env"
+depends = ["pass-login"]
+run = "bunx varlock load"
+
+[tasks."nuxt:prepare"]
+description = "generate Nuxt types"
+run = "bunx nuxi prepare"
+
+# ── Development ───────────────────────────────────────────────────────────────
+
+[tasks.dev]
+description = "start the development server"
+alias = "d"
+depends = ["pass-login"]
+run = "bunx varlock run -- nuxt dev"
+
+[tasks.debug]
+description = "start dev server with the Node inspector attached"
+depends = ["pass-login"]
+run = "bunx varlock run -- nuxt dev --inspect"
+
+[tasks.dummy]
+description = "start dev server with dummy backend responses (no backend needed)"
+depends = ["pass-login"]
+env = { DUMMY = true }
+run = "bunx varlock run -- nuxt dev"
+
+# ── Build & Preview ───────────────────────────────────────────────────────────
+
+[tasks.build]
+# Without APP_MODE, varlock runs in dev mode (needs pass secrets) and leaves the
+# layer URIs unset, so the built server fails ("Logger not available").
+# CI (APP_MODE=ci) and Docker (APP_MODE=build) set it themselves.
+env = { APP_MODE = "{{ get_env(name='APP_MODE', default='build') }}" }
+description = "build the production bundle"
+run = "bunx nuxt build"
+
+[tasks.preview]
+description = "preview the production build locally"
+run = "bunx nuxt preview"
+
+# ── Type Checking & Linting ───────────────────────────────────────────────────
+
+[tasks.tsc]
+description = "run TypeScript type checking"
+run = "bunx vue-tsc --noEmit -p tsconfig.json"
+
+[tasks.lint]
+description = "format code with Biome"
+run = "bunx biome format --write"
+
+[tasks.check]
+description = "check and fix linting issues"
+alias = "c"
+run = "bunx biome check --fix"
+
+[tasks."ci-check"]
+description = "run linting without modifying files"
+run = "bunx biome ci ."
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+
+[tasks."test:unit"]
+env = { APP_MODE = "ci" }
+description = "run unit tests"
+alias = "test"
+run = "bunx vitest run"
+
+[tasks."test:watch"]
+env = { APP_MODE = "ci" }
+description = "run unit tests in watch mode"
+run = "bunx vitest --watch"
+
+[tasks."test:coverage"]
+env = { APP_MODE = "ci" }
+description = "run unit tests with coverage report"
+run = "bunx vitest run --coverage"
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+
+[tasks."docker:up"]
+description = "build and start the dev Docker containers (LLM, Whisper, backend)"
+dir = "{{config_root}}/docker"
+run = "bunx varlock run -- docker compose -f docker-compose.dev.yml up --build -d"
+
+[tasks."docker:down"]
+description = "stop the dev Docker containers"
+dir = "{{config_root}}/docker"
+run = "bunx varlock run -- docker compose -f docker-compose.dev.yml down"
+
+[tasks."docker:prod"]
+description = "build and start the full production stack (nginx, frontend, backend, LLM, Whisper)"
+dir = "{{config_root}}/docker"
+run = "bunx varlock run -- docker compose -f docker-compose.yml up --build -d"
+
+[tasks."docker:prod:down"]
+description = "stop the production Docker containers"
+dir = "{{config_root}}/docker"
+run = "bunx varlock run -- docker compose -f docker-compose.yml down"
+
+# ── Versioning ────────────────────────────────────────────────────────────────
+
+[tasks.version]
+description = "Bump package version (patch, minor, or major)"
+usage = '''
+arg "<bump>" help="Version bump type: patch, minor, or major"
+'''
+run = "bun pm version ${usage_bump}"
+
+# ── Cleanup ───────────────────────────────────────────────────────────────────
+
+[tasks."cleanup:layers"]
+description = "cleanup cached nuxt layer files"
+run = [
+    "rm -rf ./node_modules/.*c12",
+    "rm -rf ./node_modules/c12",
+]
+
+[tasks."cleanup:bun"]
+description = "cleanup cached files"
+run = [
+    "rm -rf ./node_modules",
+    "bun pm cache rm",
+]

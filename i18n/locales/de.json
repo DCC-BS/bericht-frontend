@@ -1,0 +1,141 @@
+{
+    "navigation": {
+        "back": "Zurück",
+        "home": "Startseite",
+        "languages": "Sprachen"
+    },
+    "reportsTable": {
+        "title": "Berichte",
+        "selectAll": "Alle auswählen",
+        "selectReport": "Bericht auswählen",
+        "reportName": "Berichtname",
+        "lastModified": "Zuletzt geändert",
+        "complaints": "Einträge",
+        "deleteSelected": "Ausgewählte löschen",
+        "reportsSelected": "{0} von {1} Bericht(en) ausgewählt.",
+        "view": "Bericht anzeigen",
+        "delete": "Bericht löschen",
+        "noReports": "Keine Berichte gefunden."
+    },
+    "report": {
+        "title": "Titel",
+        "location": "Standort",
+        "customer": "Kunde",
+        "updateAt": "Aktualisiert am",
+        "createdAt": "Erstellt am",
+        "notFound": "Bericht nicht gefunden",
+        "noComplaints": "Noch keine Eintrag hinzugefügt",
+        "addComplaint": "Eintrag hinzufügen",
+        "loading": "Bericht wird geladen...",
+        "saved": "Bericht gespeichert",
+        "export": "Bericht exportieren",
+        "exported": "Bericht exportiert",
+        "delete": "Bericht löschen?",
+        "transcribing_recordings": "Transkribiere Audioaufnahmen...",
+        "generating_titles": "Generiere Titel..."
+    },
+    "email": {
+        "enterEmail": "E-Mail-Adresse eingeben",
+        "send": "E-Mail senden",
+        "validEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "sent": "E-Mail erfolgreich gesendet",
+        "error": "Beim Senden der E-Mail ist ein Fehler aufgetreten"
+    },
+    "camera": {
+        "takePhoto": "Foto aufnehmen",
+        "switching": "Wechsle...",
+        "switchCamera": "Kamera wechseln ({0})",
+        "front": "Vorne",
+        "back": "Hinten",
+        "takeAPhoto": "Foto aufnehmen",
+        "uploadAPhoto": "Foto hochladen",
+        "retake": "Neu aufnehmen",
+        "submit": "Bestätigen",
+        "switchingCamera": "Kamera wird gewechselt...",
+        "capturedImageAlt": "Aufgenommenes Bild"
+    },
+    "audio": {
+        "startRecording": "Aufnahme starten",
+        "stopRecording": "Aufnahme beenden",
+        "recordingInProgress": "Aufnahme läuft...",
+        "errors": {
+            "noMicrophoneDetected": "Kein Mikrofon an Ihrem Gerät erkannt.",
+            "noMicrophoneFound": "Kein Mikrofon gefunden. Bitte schließen Sie ein Mikrofon an und versuchen Sie es erneut.",
+            "accessDenied": "Mikrofonzugriff verweigert. Bitte erlauben Sie den Mikrofonzugriff in Ihren Browsereinstellungen.",
+            "inUse": "Ihr Mikrofon wird von einer anderen Anwendung verwendet.",
+            "constraints": "Mikrofoneinschränkungen können nicht erfüllt werden.",
+            "notCompatible": "Kein Mikrofon gefunden oder es ist nicht mit Ihrem Browser kompatibel.",
+            "troubleshooting": {
+                "properlyConnected": "Stellen Sie sicher, dass Ihr Mikrofon richtig angeschlossen ist",
+                "checkPermissions": "Überprüfen Sie die Browserberechtigungen für den Mikrofonzugriff",
+                "differentBrowser": "Versuchen Sie einen anderen Browser",
+                "restart": "Starten Sie Ihr Gerät neu, wenn das Problem weiterhin besteht"
+            }
+        }
+    },
+    "complaint": {
+        "loading": "Lade ...",
+        "action": "Masnahme",
+        "finding": "Feststellung",
+        "removeMemo": "Notiz entfernen",
+        "removeImage": "Bild entfernen",
+        "noImages": "Noch keine Bilder aufgenommen.",
+        "capturedImages": "Aufgenommene Bilder:",
+        "notFound": "Eintrag nicht gefunden",
+        "addRecording": "Aufnahme hinzufügen",
+        "addText": "Text hinzufügen",
+        "addImage": "Bild hinzufügen",
+        "delete": "{type} löschen?",
+        "noItems": "Keine Elemente, verwenden Sie die Plus-Schaltfläche, um Elemente hinzuzufügen",
+        "textPlaceholder": "Geben Sie hier Ihren Text ein..."
+    },
+    "complaintItem": {
+        "addText": "Text hinzufügen"
+    },
+    "speechToText": {
+        "converting": "Konvertiere Sprache zu Text...",
+        "error": "Fehler bei der Sprache-zu-Text-Konvertierung"
+    },
+    "home": {
+        "createNewReport": "Neuen Bericht erstellen",
+        "creatingReport": "Bericht wird erstellt..."
+    },
+    "buttons": {
+        "add": "Hinzufügen"
+    },
+    "loading": {
+        "loading": "Wird geladen..."
+    },
+    "confirmButton": {
+        "confirmQuestion": "Sind Sie sicher?",
+        "cancel": "Abbrechen",
+        "confirm": "Bestätigen"
+    },
+    "deleteModal": {
+        "delete": "Löschen",
+        "cancel": "Abbrechen"
+    },
+    "audioElement": {
+        "browserNotSupported": "Ihr Browser unterstützt das Audio-Element nicht."
+    },
+    "drawing": {
+        "clearConfirm": "Alle Zeichnungen löschen?"
+    },
+    "document": {
+        "createdAt": "Erstellt am:"
+    },
+    "imageDrawing": {
+        "discardChanges": "Änderungen verwerfen?"
+    },
+    "reportCreation": {
+        "defaultName": "Neuer Bericht"
+    },
+    "map": {
+        "getGpsPosition": "GPS-Position abrufen",
+        "done": "Fertig",
+        "locatingGpsPosition": "GPS-Position wird ermittelt",
+        "allowLocationAccess": "Bitte erlauben Sie den Standortzugriff, um Ihre aktuelle Position zu erhalten",
+        "geolocationNotSupported": "Geolokalisierung wird nicht unterstützt oder Koordinaten sind nicht verfügbar.",
+        "address": "Adresse"
+    }
+}

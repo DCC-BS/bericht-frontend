@@ -1,31 +1,39 @@
-import type { TranscriptionResponse } from "~/models/transcription_response";
-import { verboseFetch } from "../utils/verboseFetch";
+import { z } from "zod";
+import type { TranscriptionResponse } from "#shared/types/transcription_response";
+import { apiHandler } from "~~/server/utils/apiHandler";
+import { dummyTranscription } from "~~/server/utils/dummyData";
 
-export default defineEventHandler(async (event) => {
-    const config = useRuntimeConfig();
-
-    const inputFormData = await readFormData(event);
-    const fileContent = inputFormData.get("file") as File;
-
-    if (!fileContent) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: "File not provided",
-        });
-    }
-
-    const formData = new FormData();
-    formData.append("audio_file", fileContent, fileContent.name);
-
-    // Attempt to make the API request
-    const response = await verboseFetch<TranscriptionResponse>(
-        `${config.public.apiUrl}/stt`,
-        event,
-        {
-            method: "POST",
-            body: formData,
-        },
-    );
-
-    return response;
+const sttSchema = z.object({
+    file: z.file(),
 });
+
+/**
+ * Forwards a recorded audio file to the backend for transcription.
+ */
+export default apiHandler
+    .withMethod("POST")
+    .withBodyProvider(async (event) => {
+        const inputFormData = await readFormData(event);
+        const result = sttSchema.safeParse(
+            Object.fromEntries(inputFormData.entries()),
+        );
+
+        if (!result.success) {
+            throw createError({
+                statusCode: 400,
+                data: {
+                    errorId: "invalid_stt_input",
+                    status: 400,
+                    debugMessage: result.error.message,
+                },
+            });
+        }
+
+        const { file } = result.data;
+        const formData = new FormData();
+        formData.append("audio_file", file, file.name || "audio.webm");
+        return formData;
+    })
+    .withFetcher<TranscriptionResponse>()
+    .withDummyFetcher(dummyTranscription)
+    .build("/stt");
