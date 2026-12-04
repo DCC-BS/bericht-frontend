@@ -1,36 +1,23 @@
 name: Build & Test
 
 on:
-  push:
-    branches:
-        - main
-  pull_request:
-    branches:
-        - main
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+
+env:
+    APP_MODE: "ci"
+    CI: true
+
+permissions:
+    contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24.x"
-          registry-url: "https://npm.pkg.github.com"
-      - name: Install Bun
-        run: npm install -g bun
-      - run: bun install
-        env:
-            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: bun generate
-      - run: bun check
-      # - run: bun run test --coverage
-      # - name: Upload coverage reports to Codecov
-      #   uses: codecov/codecov-action@v5
-      #   with:
-      #     token: ${{ secrets.CODECOV_TOKEN }}
-      # - name: Upload test results to Codecov
-      #   if: ${{ !cancelled() }}
-      #   uses: codecov/test-results-action@v1
-      #   with:
-      #     token: ${{ secrets.CODECOV_TOKEN }}
+    frontend-ci:
+        uses: DCC-BS/ci-workflows/.github/workflows/ci.yml@1e0e720b0f5ffbd5101f0bfa8e1d0e2996117a45 # v10.0.7
+        permissions:
+            contents: read
+            pull-requests: write

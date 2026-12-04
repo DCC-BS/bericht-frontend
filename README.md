@@ -7,7 +7,7 @@
   <img src="_imgs/draw.png" alt="Draw Screenshot" width="200" style="margin: 10px;"/>
 </div>
 
-Bericht Generator is a modern web application for creating comprehensive reports with multimedia content. Built with Nuxt.js and TypeScript, it provides an intuitive interface for recording complaints, capturing evidence, and generating professional reports. This repository contains only the frontend code; the backend is available separately.
+Bericht Generator is a modern web application for creating comprehensive reports with multimedia content. Built with Nuxt 4 and TypeScript, it provides an intuitive interface for recording complaints, capturing evidence, and generating professional reports. This repository contains only the frontend code; the backend is available at [DCC-BS/bericht-backend](https://github.com/DCC-BS/bericht-backend).
 
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/DCC-BS/bericht-frontend/ci.yml)
 [![Checked with Biome](https://img.shields.io/badge/Checked_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev)
@@ -27,128 +27,123 @@ Bericht Generator is a modern web application for creating comprehensive reports
 
 ## Technology Stack
 
-- **Frontend**: [Nuxt.js](https://nuxt.com/) with TypeScript and Composition API
-- **UI Framework**: [Nuxt UI](https://ui.nuxt.com/)
+- **Framework**: [Nuxt 4](https://nuxt.com/) with TypeScript and the Composition API
+- **UI Framework**: [Nuxt UI 4](https://ui.nuxt.com/) with Tailwind CSS 4
+- **Shared DCC layers**: [DCC-BS/nuxt-layers](https://github.com/DCC-BS/nuxt-layers) – backend communication, health check, logger, feedback control, app config
 - **Drawing Engine**: [Konva.js](https://konvajs.org/) with Vue Konva
 - **Maps & Location**: [Leaflet](https://leafletjs.com/) with OpenStreetMap and Nominatim for geocoding
 - **Audio Processing**: MediaRecorder API with FFmpeg for format conversion
-- **Package Manager**: [Bun](https://bun.sh/)
-- **Internationalization**: Nuxt I18n
+- **Storage**: IndexedDB (reports stay on the device)
+- **Internationalization**: Nuxt I18n (`i18n/locales/{de,en}.json`)
 - **Document Generation**: Docx.js for Word document creation
-- **State Management**: Pinia
-- **Gesture Support**: VueUse for touch interactions
+- **Toolchain**: [mise](https://mise.jdx.dev/) · [Bun](https://bun.sh/) · [varlock](https://varlock.dev/) (env validation & secrets) · [Biome](https://biomejs.dev/) · [Vitest](https://vitest.dev/)
 
 ## Setup
 
-### Environment Configuration
+### Prerequisites
 
-Create a `.env` file in the project root with the required environment variables:
+- [mise](https://mise.jdx.dev/getting-started.html)
+- Access to the `DCC-KI` vault in [Proton Pass](https://proton.me/pass) for dev secrets (`mise run pass-login`)
 
-```
-API_URL=http://localhost:8000
-```
-
-### Install Dependencies
-
-Make sure to install dependencies using Bun:
+### Installation
 
 ```bash
-bun install
+mise trust && mise install
 ```
+
+`mise install` installs the pinned toolchain (Bun, Node, varlock, pass-cli), installs the npm packages and generates the Nuxt types.
+
+### Environment Configuration
+
+Environment variables are declared and validated with varlock:
+
+| File                                             | Purpose                                                          |
+| ------------------------------------------------ | ---------------------------------------------------------------- |
+| [`.env.schema`](.env.schema)                     | `APP_MODE` (`dev`, `ci`, `build`, `prod`) and derived flags      |
+| [`.env.buildtime.schema`](.env.buildtime.schema) | Build-time layer selection                                       |
+| [`.env.runtime.schema`](.env.runtime.schema)     | Runtime variables (`NUXT_API_URL`, `DUMMY`, logger, feedback, …) |
+| [`.env.dev.schema`](.env.dev.schema)             | Dev secrets from Proton Pass                                     |
+
+Defaults work for local development; to override a value, create a `.env` file (git-ignored).
 
 ## Development
 
-Start the development server on `http://localhost:3000`:
-
 ```bash
-bun run dev
+mise run dev     # dev server on http://localhost:3000 (backend expected on http://localhost:8000)
+mise run dummy   # dev server with dummy backend responses, no backend needed
 ```
 
-For production builds:
+To run the backend services locally, either start the [backend](https://github.com/DCC-BS/bericht-backend) with `mise run dev` there, or start the containers (LLM, Whisper, backend) with:
 
 ```bash
-bun run build
-bun run start
+mise run docker:up
 ```
-
-Generate static site:
-
-```bash
-bun run generate
-```
-
-### Backend Setup
-
-This frontend requires a compatible backend API for full functionality.
-See the [Bericht Backend](https://github.com/DCC-BS/bericht-backend) repository for the backend implementation.
-Ensure the backend is running and accessible at the URL specified in your `.env` file.
 
 ## Testing & Linting
 
-Run tests with Vitest:
+| Task                     | Description                      |
+| ------------------------ | -------------------------------- |
+| `mise run test`          | Unit tests (Vitest)              |
+| `mise run test:coverage` | Unit tests with coverage report  |
+| `mise run tsc`           | Type checking (vue-tsc)          |
+| `mise run check`         | Lint and format with Biome (fix) |
+| `mise run ci-check`      | Biome in CI mode (no changes)    |
 
-```bash
-# Run tests
-bun test
-
-# Run tests in watch mode
-bun test:watch
-
-# Generate coverage report
-bun test:coverage
-```
-
-Format code with Biome:
-
-```bash
-bun run lint
-```
-
-Check and fix code issues:
-
-```bash
-bun run check
-```
+Run `mise tasks` for the full list.
 
 ## Docker Deployment
 
-The application includes a multi-stage Dockerfile for production deployment:
+The Dockerfile builds on the shared [`dcc-docker-images/mise`](https://github.com/DCC-BS/dcc-docker-images) base image and ships a minimal runtime (Node + varlock) as a non-root user. varlock validates the environment on start-up (`APP_MODE=prod`).
 
 ```bash
-# Build the Docker image
 docker build -t bericht-frontend .
-
-# Run the container
-docker run -p 3000:3000 bericht-frontend
+docker run -p 3000:3000 \
+  -e NUXT_API_URL=http://bericht-backend:8000 \
+  -e NUXT_FEEDBACK_GITHUB_TOKEN=... \
+  bericht-frontend
 ```
+
+The full stack (nginx, frontend, backend, LLM, Whisper) is defined in [`docker/`](docker/) and can be started with `mise run docker:prod`. Images are published to GHCR via the `Build and Publish Docker Image` workflow.
 
 ## Project Architecture
 
-- `components/`: Vue components organized by feature (complaints, drawing, navigation)
-- `composables/`: Reusable composition functions for business logic
-- `pages/`: Application routes and page components
-- `models/`: TypeScript interfaces and data models
-- `services/`: API service classes for data operations
-- `utils/`: Utility functions for document generation and helpers
-- `assets/`: CSS styles and static assets
-- `i18n/`: Internationalization configuration and translations
-- `server/`: Server-side API endpoints and middleware
+```
+app/
+ ├─ assets/          - CSS
+ ├─ components/      - Vue components (complaints, drawing, map, navigation)
+ ├─ composables/     - Composition functions (useXxx)
+ ├─ models/          - Domain models
+ ├─ pages/           - Routes
+ ├─ plugins/         - Nuxt plugins (DI service registration, Konva)
+ ├─ services/        - Service classes and IndexedDB queries
+ └─ utils/           - Framework-agnostic helpers (docx, email, client id)
+server/
+ ├─ api/             - API routes proxying the backend (stt, title, send)
+ └─ utils/           - Backend handler and dummy data
+shared/types/        - Types shared between app and server
+i18n/locales/        - Translations
+tests/unit/          - Unit tests
+docker/              - Docker Compose stack and nginx config
+```
 
 ## Key Features
 
 ### Audio Recording
+
 - Real-time audio visualization during recording
 - Automatic conversion to MP3 format
 - Background recording support for PWA
 - Speech-to-text integration
 
 ### Image Drawing
+
 - Multi-touch gesture support (pinch to zoom, pan)
 - Brush and eraser tools with customizable sizes
 - Color picker with preset colors
 - Touch-optimized interface for mobile devices
 
 ### Location & GPS Features
+
 - Automatic GPS positioning with animated loading states
 - Interactive map with draggable markers for precise location adjustment
 - Reverse geocoding to convert coordinates to readable addresses
@@ -157,6 +152,7 @@ docker run -p 3000:3000 bericht-frontend
 - Cross-platform geolocation support with error handling
 
 ### Report Generation
+
 - Drag and drop reordering of complaint items
 - Export to DOCX format with embedded images
 - Email export functionality
@@ -171,7 +167,6 @@ docker run -p 3000:3000 bericht-frontend
 - Touch events for mobile interaction
 - HTML5 Geolocation API for GPS positioning
 - WebGL support for map rendering
-
 ## License
 
 [MIT](LICENSE) © Data Competence Center Basel-Stadt
@@ -180,4 +175,3 @@ docker run -p 3000:3000 bericht-frontend
 
 Datenwissenschaften und KI <br>
 Developed with ❤️ by DCC - Data Competence Center
-

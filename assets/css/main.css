@@ -1,6 +1,0 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
-
-html {
-    font-size: 20px;
-}

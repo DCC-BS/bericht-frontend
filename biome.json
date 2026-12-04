@@ -7,7 +7,22 @@
     },
     "files": {
         "ignoreUnknown": false,
-        "includes": ["**", "!.nuxt", "!.output", "!logs"]
+        "includes": [
+            "**",
+            "!.nuxt",
+            "!!.output",
+            "!!logs",
+            "!!tests",
+            "!env.d.ts",
+            "!public",
+            "!.claude"
+        ]
+    },
+    "html": {
+        "experimentalFullSupportEnabled": true,
+        "formatter": {
+            "indentScriptAndStyle": true
+        }
     },
     "formatter": {
         "enabled": true,
@@ -24,8 +39,9 @@
     "linter": {
         "enabled": true,
         "rules": {
-            "recommended": true,
+            "preset": "recommended",
             "style": {
+                "noNonNullAssertion": "off",
                 "noParameterAssign": "error",
                 "useAsConstAssertion": "error",
                 "useDefaultParameterLast": "error",
@@ -39,9 +55,15 @@
             }
         }
     },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
     "javascript": {
         "formatter": {
-            "quoteStyle": "double"
+            "quoteStyle": "double",
+            "semicolons": "always"
         }
     },
     "overrides": [
@@ -52,6 +74,20 @@
                     "correctness": {
                         "noUnusedVariables": "off",
                         "noUnusedImports": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": [
+                "app/pages/**/*.vue",
+                "app/layouts/**/*.vue",
+                "app/app.vue"
+            ],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "useVueMultiWordComponentNames": "off"
                     }
                 }
             }

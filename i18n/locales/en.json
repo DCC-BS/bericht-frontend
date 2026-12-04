@@ -1,0 +1,140 @@
+{
+    "navigation": {
+        "back": "Back",
+        "home": "Home",
+        "languages": "Languages"
+    },
+    "reportsTable": {
+        "title": "Reports",
+        "selectAll": "Select All",
+        "selectReport": "Select report",
+        "reportName": "Report Name",
+        "lastModified": "Last Modified",
+        "complaints": "Complaints",
+        "deleteSelected": "Delete Selected",
+        "reportsSelected": "{0} of {1} report(s) selected.",
+        "view": "View report",
+        "delete": "Delete report",
+        "noReports": "No reports found."
+    },
+    "report": {
+        "title": "Title",
+        "customer": "Customer",
+        "updateAt": "Updated at",
+        "createdAt": "Created at",
+        "notFound": "Report not found",
+        "noComplaints": "No complaints added yet",
+        "addComplaint": "Add complaint",
+        "loading": "Loading report...",
+        "saved": "Report saved",
+        "export": "Export Report",
+        "exported": "Report exported",
+        "delete": "Delete report?",
+        "transcribing_recordings": "Transcribing audio recordings...",
+        "generating_titles": "Generating complaint titles..."
+    },
+    "email": {
+        "enterEmail": "Enter email address",
+        "send": "Send Email",
+        "validEmail": "Please enter a valid email address",
+        "sent": "Email sent successfully",
+        "error": "An error occurred while sending the email"
+    },
+    "camera": {
+        "takePhoto": "Take Photo",
+        "switching": "Switching...",
+        "switchCamera": "Switch Camera ({0})",
+        "front": "Front",
+        "back": "Back",
+        "takeAPhoto": "Take a Photo",
+        "uploadAPhoto": "Upload a Photo",
+        "retake": "Retake",
+        "submit": "Submit",
+        "switchingCamera": "Switching camera...",
+        "capturedImageAlt": "Captured"
+    },
+    "audio": {
+        "startRecording": "Start Recording",
+        "stopRecording": "Stop Recording",
+        "recordingInProgress": "Recording in progress...",
+        "errors": {
+            "noMicrophoneDetected": "No microphone detected on your device.",
+            "noMicrophoneFound": "No microphone found. Please connect a microphone and try again.",
+            "accessDenied": "Microphone access denied. Please allow microphone access in your browser settings.",
+            "inUse": "Your microphone is in use by another application.",
+            "constraints": "Microphone constraints cannot be satisfied.",
+            "notCompatible": "No microphone found or it's not compatible with your browser.",
+            "troubleshooting": {
+                "properlyConnected": "Make sure your microphone is properly connected",
+                "checkPermissions": "Check browser permissions for microphone access",
+                "differentBrowser": "Try using a different browser",
+                "restart": "Restart your device if the issue persists"
+            }
+        }
+    },
+    "complaint": {
+        "loading": "Loading ...",
+        "action": "Action",
+        "finding": "Finding",
+        "removeMemo": "Remove Memo",
+        "removeImage": "Remove Image",
+        "noImages": "No images captured yet.",
+        "capturedImages": "Captured Images:",
+        "notFound": "Complaint not found",
+        "addRecording": "Add Recording",
+        "addText": "Add Text",
+        "addImage": "Add Image",
+        "noItems": "No items use to plus button to add items",
+        "delete": "delete {type}?",
+        "textPlaceholder": "Enter your text here..."
+    },
+    "complaintItem": {
+        "addText": "Add Text"
+    },
+    "speechToText": {
+        "converting": "Converting speech to text...",
+        "error": "Error during speech-to-text conversion"
+    },
+    "home": {
+        "createNewReport": "Create New report",
+        "creatingReport": "Creating your report..."
+    },
+    "buttons": {
+        "add": "Add"
+    },
+    "loading": {
+        "loading": "Loading..."
+    },
+    "confirmButton": {
+        "confirmQuestion": "Are you sure?",
+        "cancel": "Cancel",
+        "confirm": "Confirm"
+    },
+    "deleteModal": {
+        "delete": "Delete",
+        "cancel": "Cancel"
+    },
+    "audioElement": {
+        "browserNotSupported": "Your browser does not support the audio element."
+    },
+    "drawing": {
+        "clearConfirm": "Clear all drawings?"
+    },
+    "document": {
+        "createdAt": "Created at:"
+    },
+    "imageDrawing": {
+        "discardChanges": "Discard your changes?"
+    },
+    "reportCreation": {
+        "defaultName": "New Report"
+    },
+    "map": {
+        "getGpsPosition": "Get GPS Position",
+        "done": "Done",
+        "locatingGpsPosition": "Locating GPS Position",
+        "allowLocationAccess": "Please allow location access to get your current position",
+        "geolocationNotSupported": "Geolocation is not supported or coordinates are not available.",
+        "address": "Address"
+    }
+}

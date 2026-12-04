@@ -1,0 +1,41 @@
+networks:
+    bericht-network:
+        driver: bridge
+
+services:
+    nginx:
+        extends:
+            file: ./services.compose.yml
+            service: nginx
+        depends_on:
+            - bericht-frontend
+        networks:
+            - bericht-network
+
+    llm:
+        extends:
+            file: ./services.compose.yml
+            service: llm
+        networks:
+            - bericht-network
+
+    faster_whisper:
+        extends:
+            file: ./services.compose.yml
+            service: faster_whisper
+        networks:
+            - bericht-network
+
+    bericht-backend:
+        extends:
+            file: ./services.compose.yml
+            service: bericht-backend
+        networks:
+            - bericht-network
+
+    bericht-frontend:
+        extends:
+            file: ./services.compose.yml
+            service: bericht-frontend
+        networks:
+            - bericht-network

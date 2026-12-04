@@ -1,0 +1,21 @@
+# Backend services for frontend development: run `mise run dev` for the frontend.
+services:
+    llm:
+        extends:
+            file: ./services.compose.yml
+            service: llm
+
+    faster_whisper:
+        extends:
+            file: ./services.compose.yml
+            service: faster_whisper
+
+    bericht-backend:
+        extends:
+            file: ./services.compose.yml
+            service: bericht-backend
+        environment:
+            - CLIENT_URL=http://localhost:3000
+            - HMAC_SECRET=${HMAC_SECRET:-dev-hmac-secret}
+        ports:
+            - "8000:8000"

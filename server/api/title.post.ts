@@ -1,26 +1,33 @@
-import type { TitleResponse } from "~/models/title_response";
+import { z } from "zod";
+import type { TitleResponse } from "#shared/types/title_response";
+import { apiHandler } from "~~/server/utils/apiHandler";
+import { dummyTitle } from "~~/server/utils/dummyData";
 
-export default defineEventHandler(async (event) => {
-    const config = useRuntimeConfig();
-
-    const body = await readBody(event);
-    const text = body.text as string;
-
-    if (!text) {
-        throw createError({
-            statusCode: 400,
-            statusMessage: "Text not provided",
-        });
-    }
-
-    return await verboseFetch<TitleResponse>(
-        `${config.public.apiUrl}/title`,
-        event,
-        {
-            method: "POST",
-            body: {
-                text: text,
-            },
-        },
-    );
+const titleSchema = z.object({
+    text: z.string().trim().min(1),
 });
+
+/**
+ * Generates a title for the text of a complaint.
+ */
+export default apiHandler
+    .withMethod("POST")
+    .withBodyProvider(async (event) => {
+        const result = titleSchema.safeParse(await readBody(event));
+
+        if (!result.success) {
+            throw createError({
+                statusCode: 400,
+                data: {
+                    errorId: "invalid_title_input",
+                    status: 400,
+                    debugMessage: result.error.message,
+                },
+            });
+        }
+
+        return result.data;
+    })
+    .withFetcher<TitleResponse>()
+    .withDummyFetcher(dummyTitle)
+    .build("/title");
