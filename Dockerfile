@@ -17,8 +17,9 @@ WORKDIR /app
 # Set Node.js memory limit for build process
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
-# Copy mise.toml, package.json and bun.lock
+# Copy mise.toml, package.json, bun.lock and dependency patches
 COPY ./mise.toml ./package*.json ./bun.lock* ./
+COPY ./patches ./patches
 
 # Install the pinned toolchain (node, varlock) from mise.toml
 RUN mise trust -a && mise install

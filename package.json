@@ -69,5 +69,8 @@
         "@nuxt/schema": "^4.6.4",
         "// vite": "vite 8.4.0 breaks the Nuxt 4.6.4 SSR build (INVALID_EXTERNAL_ID for unctx); remove the pin once fixed upstream",
         "vite": "8.3.5"
+    },
+    "patchedDependencies": {
+        "@dcc-bs/common-ui.bs.js@2.2.5": "patches/@dcc-bs%2Fcommon-ui.bs.js@2.2.5.patch"
     }
 }

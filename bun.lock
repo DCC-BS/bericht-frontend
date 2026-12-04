@@ -46,6 +46,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "@dcc-bs/common-ui.bs.js@2.2.5": "patches/@dcc-bs%2Fcommon-ui.bs.js@2.2.5.patch",
+  },
   "overrides": {
     "@nuxt/schema": "^4.6.4",
     "@vueuse/core": "^15.0.0",

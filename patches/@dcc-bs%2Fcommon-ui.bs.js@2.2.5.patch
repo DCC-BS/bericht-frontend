@@ -1,0 +1,15 @@
+diff --git a/dist/runtime/plugins/remove-old-cookies.js b/dist/runtime/plugins/remove-old-cookies.js
+index 9b55ca9c729432e6a260a05147a8375c78cd9c42..a077450f45f042026706f049f8746c4feccc44f0 100644
+--- a/dist/runtime/plugins/remove-old-cookies.js
++++ b/dist/runtime/plugins/remove-old-cookies.js
+@@ -14,7 +14,9 @@ async function purgeDuplicates(cookeName, cookies) {
+   }
+ }
+ export default defineNuxtPlugin(async () => {
+-  if (!import.meta.client) return;
++  // The Cookie Store API is missing in insecure contexts (http on a LAN IP)
++  // and in older Safari/Firefox; skip the cleanup there instead of crashing.
++  if (!import.meta.client || typeof cookieStore === "undefined") return;
+   const cookies = await cookieStore.getAll();
+   await purgeDuplicates("disclaimer-accepted", cookies);
+   await purgeDuplicates("changelogs-last-read", cookies);
