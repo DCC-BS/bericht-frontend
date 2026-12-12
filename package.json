@@ -25,28 +25,28 @@
         "@dcc-bs/event-system.bs.js": "^1.4.6",
         "@ffmpeg/ffmpeg": "^0.12.15",
         "@ffmpeg/util": "^0.12.2",
-        "@iconify-json/lucide": "1.2.155",
-        "@nuxt/ui": "4.12.2",
-        "@nuxtjs/i18n": "10.6.0",
+        "@iconify-json/lucide": "1.2.164",
+        "@nuxt/ui": "4.13.1",
+        "@nuxtjs/i18n": "10.8.0",
         "@nuxtjs/leaflet": "^1.3.2",
         "@vite-pwa/nuxt": "1.1.1",
         "@vueuse/core": "^15.0.0",
         "@vueuse/gesture": "^2.0.0",
         "docx": "^9.5.1",
-        "konva": "10.9.1",
-        "nuxt": "4.6.4",
+        "konva": "10.13.0",
+        "nuxt": "4.7.1",
         "nuxt-viewport": "2.6.1",
         "pino": "10.4.0",
         "varlock": "^1.16.1",
-        "vue": "3.5.45",
+        "vue": "3.5.47",
         "vue-konva": "4.0.1",
         "vue-router": "^5.2.0",
         "vuedraggable": "^4.1.0",
         "zod": "4.6.7"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.8",
-        "@types/bun": "1.4.4",
+        "@biomejs/biome": "2.6.10",
+        "@types/bun": "1.4.5",
         "@types/leaflet": "^1.9.20",
         "@varlock/proton-pass-plugin": "^2.0.0",
         "@varlock/vite-integration": "^1.4.0",
@@ -56,19 +56,19 @@
         "pino-pretty": "^13.1.3",
         "typescript": "^6.0.3",
         "vitest": "^5.0.0",
-        "vue-tsc": "3.3.14"
+        "vue-tsc": "3.4.0"
     },
     "trustedDependencies": [
         "@parcel/watcher"
     ],
     "overrides": {
         "// framework-singletons": "Deduplicate instances to prevent SSR crashes",
-        "vue": "3.5.45",
+        "vue": "3.5.47",
         "@vueuse/core": "^15.0.0",
         "node-forge": "^1.4.3",
         "@nuxt/schema": "^4.6.4",
         "// vite": "vite 8.4.0 breaks the Nuxt 4.6.4 SSR build (INVALID_EXTERNAL_ID for unctx); remove the pin once fixed upstream",
-        "vite": "8.3.5"
+        "vite": "8.4.1"
     },
     "patchedDependencies": {
         "@dcc-bs/common-ui.bs.js@2.2.5": "patches/@dcc-bs%2Fcommon-ui.bs.js@2.2.5.patch"
